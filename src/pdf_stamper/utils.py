@@ -1,6 +1,6 @@
 """Utility functions for the PDF Stamper application.
 
-This module provides validation utilities.
+This module provides validation and parsing utilities.
 """
 
 
@@ -40,3 +40,68 @@ def validate_int(value: str) -> bool:
         return True
     except ValueError:
         return False
+
+
+def parse_page_ranges(input_str: str, total_pages: int | None = None) -> set[int]:
+    """
+    Parses a page range string (e.g., '1-3, 5, 8, 10-14, -3--1') into a set of page numbers.
+
+    Args:
+      input_str (str): The string containing page numbers and ranges.
+      total_pages (int, optional): Total number of pages in the document (used for negative indices).
+
+    Returns:
+      set[int]: A set of integer page numbers.
+    """
+    pages = set()
+
+    # Empty string or whitespace.
+    if not input_str or not input_str.strip():
+        return pages
+
+    # Split the string by commas.
+    parts = input_str.split(",")
+    for part in parts:
+        # Strip whitespace.
+        part = part.strip()
+        # Empty part.
+        if not part:
+            continue
+
+        # If the part contains a hyphen, it's a range and/or negative.
+        if "-" in part:
+            sep_idx = -1
+            if part.startswith("-"):
+                for idx in range(1, len(part)):
+                    if part[idx] == "-":
+                        sep_idx = idx
+                        break
+            else:
+                sep_idx = part.find("-")
+
+            if sep_idx != -1:
+                sub1 = part[:sep_idx]
+                sub2 = part[sep_idx + 1:]
+                start = int(sub1.strip())
+                end = int(sub2.strip())
+
+                if total_pages is not None:
+                    if start < 0:
+                        start = total_pages + 1 + start
+                    if end < 0:
+                        end = total_pages + 1 + end
+
+                step = 1 if start <= end else -1
+                pages.update(range(start, end + step, step))
+            else:
+                val = int(part.strip())
+                if total_pages is not None and val < 0:
+                    val = total_pages + 1 + val
+                pages.add(val)
+        # Not a range, add the page number to the set.
+        else:
+            val = int(part.strip())
+            if total_pages is not None and val < 0:
+                val = total_pages + 1 + val
+            pages.add(val)
+    return pages

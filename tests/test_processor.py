@@ -17,7 +17,7 @@ def test_stamping_process():
     # Setup paths
     input_dir = Path("docs")
     output_dir = Path.cwd() / "test_output"
-    output_dir.mkdir()
+    output_dir.mkdir(exist_ok=True)
     stamp_path = Path("stamp.png")
 
     # Skip if environment isn't ready
