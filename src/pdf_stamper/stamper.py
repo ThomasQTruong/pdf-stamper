@@ -15,6 +15,7 @@ from CTkToolTip import CTkToolTip
 from PIL import Image, ImageTk
 from pdf_stamper.processor import PDFProcessor
 from pdf_stamper.data import Data
+from pdf_stamper.utils import validate_float, validate_int
 
 
 def get_resource_path(rel_path):
@@ -109,8 +110,8 @@ class StamperApp(ctk.CTk):
         self.icon = None
 
         # Data validators.
-        self.vcmd_float = self.register(self.validate_float)
-        self.vcmd_int = self.register(self.validate_int)
+        self.vcmd_float = self.register(validate_float)
+        self.vcmd_int = self.register(validate_int)
 
         # App creation.
         self.create_settings_section()
@@ -654,42 +655,6 @@ class StamperApp(ctk.CTk):
 
         # Lock the output.
         self.stamper_output.configure(state="disabled")
-
-    def validate_float(self, value):
-        """
-        Checks if the user's input is a valid float.
-
-        Args:
-          value (str): the user's input to check.
-
-        Returns:
-          bool: True if the value is a valid float, False otherwise.
-        """
-        if value == "":
-            return True
-        try:
-            float(value)
-            return True
-        except ValueError:
-            return False
-
-    def validate_int(self, value):
-        """
-        Checks if the user's input is a valid int.
-
-        Args:
-          value (str): the user's input to check.
-
-        Returns:
-          bool: True if the value is a valid int, False otherwise.
-        """
-        if value == "":
-            return True
-        try:
-            int(value)
-            return True
-        except ValueError:
-            return False
 
     def update_pos_selection(self, clicked_button):
         """
