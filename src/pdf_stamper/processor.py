@@ -3,6 +3,7 @@
 import math
 import pymupdf
 from pdf_stamper.stamp import Stamp
+from pdf_stamper.utils import parse_page_ranges
 
 
 class PDFProcessor:
@@ -15,6 +16,7 @@ class PDFProcessor:
             - 'margin_x' (float): Horizontal margin from page edges.
             - 'margin_y' (float): Vertical margin from page edges.
             - 'threshold' (int): Search threshold for finding empty space.
+            - 'exclude' (str): String of page ranges to exclude from stamping.
             - 'start_pos' (int): Starting grid position (0-8).
             - 'search_dir' (int): Search direction grid index (0-8).
         output_callback (callable, optional): Function to log messages.

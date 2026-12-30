@@ -92,16 +92,16 @@ def parse_page_ranges(input_str: str, total_pages: int | None = None) -> set[int
                         end = total_pages + 1 + end
 
                 step = 1 if start <= end else -1
-                pages.update(range(start, end + step, step))
+                pages.update(range(start - 1, end + step - 1, step))
             else:
                 val = int(part.strip())
                 if total_pages is not None and val < 0:
                     val = total_pages + 1 + val
-                pages.add(val)
+                pages.add(val - 1)
         # Not a range, add the page number to the set.
         else:
             val = int(part.strip())
             if total_pages is not None and val < 0:
                 val = total_pages + 1 + val
-            pages.add(val)
+            pages.add(val - 1)
     return pages

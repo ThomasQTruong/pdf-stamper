@@ -303,7 +303,9 @@ class StamperApp(ctk.CTk):
         )
         CTkToolTip(
             self.exclude_entry,
-            "The string to exclude pages from the stamping process. \ni.e.: 1-3, 5, 7, 9-10",
+            "The string to exclude pages from the stamping process separated by a comma."
+            + "\nSupports ranges and negatives (start from end)."
+            + "\ni.e.: 1-3, 5, 7, -5--1",
         )
 
     def create_selector_section(self, parent, row, text, function):
