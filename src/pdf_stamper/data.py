@@ -26,6 +26,7 @@ class Data:
     margin_x: float = 20.0
     margin_y: float = 20.0
     threshold: int = 1
+    exclude: str = ""
     start_pos: int = 8  # 3x3 grid index
     search_dir: int = 1  # 3x3 grid index
 
@@ -54,6 +55,7 @@ class Data:
                     "marginX": "margin_x",
                     "marginY": "margin_y",
                     "threshold": "threshold",
+                    "exclude": "exclude",
                     "start_pos": "start_pos",
                     "search_dir": "search_dir",
                 }
@@ -80,6 +82,7 @@ class Data:
             "marginX": self.margin_x,
             "marginY": self.margin_y,
             "threshold": self.threshold,
+            "exclude": self.exclude,
             "start_pos": self.start_pos,
             "search_dir": self.search_dir,
         }

@@ -52,6 +52,8 @@ class StamperApp(ctk.CTk):
             away from the page top/bottom edges.
         threshold_entry (ctk.CTkEntry): Input field, the search threshold for
             finding a whitespace to stamp (default: 1, disable = 0).
+        exclude_entry (ctk.CTkEntry): Input field, the string to exclude pages from the
+            stamping process.
         pos_buttons (list[ctk.CTkButton]): A collection of 9 buttons representing
             the stamp position grid.
         dir_buttons (list[ctk.CTkButton]): A collection of 9 buttons representing
@@ -84,7 +86,7 @@ class StamperApp(ctk.CTk):
         # App settings.
         # Set the title of the app.
         self.title(f"PDF Stamper v{self.VERSION}")
-        self.geometry("680x400")  # Set app size.
+        self.geometry("680x460")  # Set app size.
         self.resizable(0, 0)  # Make app unresizeable.
         self.after(200, self.set_app_icon)  # Set the app icon.
 
@@ -95,9 +97,10 @@ class StamperApp(ctk.CTk):
         self.output_dir_entry = None
         self.append_entry = None
         self.padding_entry = None
-        self.threshold_entry = None
         self.margin_x_entry = None
         self.margin_y_entry = None
+        self.threshold_entry = None
+        self.exclude_entry = None
         self.pos_buttons = []  # Position buttons.
         self.dir_buttons = []  # Direction buttons.
         self.start_btn = None
@@ -256,37 +259,50 @@ class StamperApp(ctk.CTk):
             placeholder_text="i.e.: 0",
         )
         self.threshold_entry.grid(row=0, column=8, sticky="nesw", pady=(self.PAD_Y, 0))
+        # Exclude section.
+        exclude_label = ctk.CTkLabel(
+            settings_frame, text="Exclude:", font=self.LABEL_FONT
+        )
+        exclude_label.grid(row=4, column=0, sticky="nes", pady=(self.PAD_Y, 0))
+        self.exclude_entry = ctk.CTkEntry(
+            settings_frame, corner_radius=0, placeholder_text="i.e.: 1-3, 5, 7, 9-10"
+        )
+        self.exclude_entry.grid(row=4, column=1, sticky="nesw",
+            padx=(self.PAD_X, 0), pady=(self.PAD_Y, 0))
 
         # Tool tips.
         CTkToolTip(self.stamp_path_entry, "The image to stamp on the PDF.")
         CTkToolTip(
-            self.input_dir_entry, "The folder that contains all the " + "PDFs to stamp."
+            self.input_dir_entry, "The folder that contains all the PDFs to stamp."
         )
         CTkToolTip(
-            self.output_dir_entry, "The folder to output the stamped " + "files to."
+            self.output_dir_entry, "The folder to output the stamped files to."
         )
         CTkToolTip(
             self.append_entry,
-            "Add certain text to the end of the file "
-            + "name.\ni.e. '_stamped' would result in "
+            "Add certain text to the end of the file name.\ni.e. '_stamped' would result in "
             + "'file.pdf' => 'file_stamped.pdf'",
         )
         CTkToolTip(
             self.padding_entry,
-            "The x/y axis spacing between the stamp " + "and the page's text.",
+            "The x/y axis spacing between the stamp and the page's text.",
         )
         CTkToolTip(
             self.margin_x_entry,
-            "The x-axis spacing of the stamp away " + "from the page left/right edges.",
+            "The x-axis spacing of the stamp away from the page left/right edges.",
         )
         CTkToolTip(
             self.margin_y_entry,
-            "The y-axis spacing of the stamp away " + "from the page top/bottom edges.",
+            "The y-axis spacing of the stamp away from the page top/bottom edges.",
         )
         CTkToolTip(
             self.threshold_entry,
             "The search threshold for finding an "
             + "empty space to stamp.\n0 = disable",
+        )
+        CTkToolTip(
+            self.exclude_entry,
+            "The string to exclude pages from the stamping process. \ni.e.: 1-3, 5, 7, 9-10",
         )
 
     def create_selector_section(self, parent, row, text, function):
@@ -472,6 +488,7 @@ class StamperApp(ctk.CTk):
         self.data.margin_x = self.margin_x_entry.get().strip()
         self.data.margin_y = self.margin_y_entry.get().strip()
         self.data.threshold = self.threshold_entry.get().strip()
+        self.data.exclude = self.exclude_entry.get()
         # Validate values.
         if self.data.padding == "":
             self.data.padding = 0
@@ -716,6 +733,7 @@ class StamperApp(ctk.CTk):
         self.edit_entry(self.margin_x_entry, str(self.data.margin_x))
         self.edit_entry(self.margin_y_entry, str(self.data.margin_y))
         self.edit_entry(self.threshold_entry, str(self.data.threshold))
+        self.edit_entry(self.exclude_entry, self.data.exclude)
 
 
 def main():
