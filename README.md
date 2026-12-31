@@ -34,6 +34,9 @@ Mass stamps files in a specified folder with a specified stamp img.
    - `MarginY`: The y-axis spacing of the stamp away from the page top/bottom edges (default: `20`).
    - `Threshold`: The search threshold for finding an empty space to stamp (default: `1`).
      - Only stamps on the right side, starts from bottom then searches upward for space.
+   - `Exclude`: The string to exclude pages from the stamping process separated by a comma.
+     - Supports ranges and negatives (start from end).
+     - i.e.: 1-3, 5, 7, -5--1
    - `Stamp Position`: The position on a 3x3 grid of where to stamp (default: bottom-right).
    - `Search Direction`: The direction to search for an empty spot to stamp (default: up).
 6. Click start and the files should be stamped!
