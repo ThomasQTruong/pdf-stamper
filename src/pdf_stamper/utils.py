@@ -42,13 +42,13 @@ def validate_int(value: str) -> bool:
         return False
 
 
-def parse_page_ranges(input_str: str, total_pages: int | None = None) -> set[int]:
+def parse_page_ranges(input_str: str, total_pages: int) -> set[int]:
     """
     Parses a page range string (e.g., '1-3, 5, 8, 10-14, -3--1') into a set of page numbers.
 
     Args:
       input_str (str): The string containing page numbers and ranges.
-      total_pages (int, optional): Total number of pages in the document (used for negative indices).
+      total_pages (int): Total number of pages in the document (used for negative indices).
 
     Returns:
       set[int]: A set of integer page numbers.
@@ -87,11 +87,10 @@ def parse_page_ranges(input_str: str, total_pages: int | None = None) -> set[int
                 start = int(sub1)
                 end = int(sub2)
 
-                if total_pages is not None:
-                    if start < 0:
-                        start = total_pages + 1 + start
-                    if end < 0:
-                        end = total_pages + 1 + end
+                if start < 0:
+                    start = total_pages + 1 + start
+                if end < 0:
+                    end = total_pages + 1 + end
 
                 step = 1 if start <= end else -1
                 pages.update(range(start - 1, end + step - 1, step))
@@ -100,7 +99,7 @@ def parse_page_ranges(input_str: str, total_pages: int | None = None) -> set[int
                     continue
 
                 val = int(part.strip())
-                if total_pages is not None and val < 0:
+                if val < 0:
                     val = total_pages + 1 + val
                 pages.add(val - 1)
         # Not a range, add the page number to the set.
@@ -110,7 +109,7 @@ def parse_page_ranges(input_str: str, total_pages: int | None = None) -> set[int
                 continue
 
             val = int(part.strip())
-            if total_pages is not None and val < 0:
+            if val < 0:
                 val = total_pages + 1 + val
             pages.add(val - 1)
     return pages
