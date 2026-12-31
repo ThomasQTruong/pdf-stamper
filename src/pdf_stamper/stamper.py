@@ -15,7 +15,7 @@ from CTkToolTip import CTkToolTip
 from PIL import Image, ImageTk
 from pdf_stamper.processor import PDFProcessor
 from pdf_stamper.data import Data
-from pdf_stamper.utils import validate_float, validate_int
+from pdf_stamper.utils import validate_float, validate_int, validate_ranges
 
 
 def get_resource_path(rel_path):
@@ -66,6 +66,7 @@ class StamperApp(ctk.CTk):
         icon (ImageTk.PhotoImage): The app icon.
         vcmd_float (str): TCL command for floating point validation.
         vcmd_int (str): TCL command for integer validation.
+        vcmd_ranges (str): TCL command for ranges validation.
     """
 
     # App constants.
@@ -112,6 +113,7 @@ class StamperApp(ctk.CTk):
         # Data validators.
         self.vcmd_float = self.register(validate_float)
         self.vcmd_int = self.register(validate_int)
+        self.vcmd_ranges = self.register(validate_ranges)
 
         # App creation.
         self.create_settings_section()
@@ -266,7 +268,12 @@ class StamperApp(ctk.CTk):
         )
         exclude_label.grid(row=4, column=0, sticky="nes", pady=(self.PAD_Y, 0))
         self.exclude_entry = ctk.CTkEntry(
-            settings_frame, corner_radius=0, placeholder_text="i.e.: 1-3, 5, 7, 9-10"
+            settings_frame,
+            validate="key",
+            validatecommand=(self.vcmd_ranges, "%P"),
+            corner_radius=0,
+            placeholder_text="i.e.: 1-3, 5, 7, 9-10",
+            
         )
         self.exclude_entry.grid(row=4, column=1, sticky="nesw",
             padx=(self.PAD_X, 0), pady=(self.PAD_Y, 0))

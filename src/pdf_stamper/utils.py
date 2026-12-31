@@ -3,6 +3,10 @@
 This module provides validation and parsing utilities.
 """
 
+import re
+
+RANGE_CHARS_RE = re.compile(r"^[0-9,\- ]*\Z")
+
 
 def validate_float(value: str) -> bool:
     """
@@ -40,6 +44,19 @@ def validate_int(value: str) -> bool:
         return True
     except ValueError:
         return False
+
+
+def validate_ranges(value: str) -> bool:
+    """
+    Checks if the user's input are valid ranges.
+
+    Args:
+      value (str): the user's input to check.
+
+    Returns:
+      bool: True if the value are valid ranges, False otherwise.
+    """
+    return bool(RANGE_CHARS_RE.match(value))
 
 
 def parse_page_ranges(input_str: str, total_pages: int) -> set[int]:
