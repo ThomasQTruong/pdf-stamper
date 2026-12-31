@@ -34,6 +34,10 @@ class TestUtils(unittest.TestCase):
         self.assertEqual(parse_page_ranges("1--1", 5), {0, 1, 2, 3, 4})
         self.assertEqual(parse_page_ranges("==", 5), set())
         self.assertEqual(parse_page_ranges(r"-5--1, -=, ==, /./,. ,, ,,,,,, 5, \True", 12), {4, 7, 8, 9, 10, 11})
+        self.assertEqual(parse_page_ranges(r"5-", 12), set())
+        self.assertEqual(parse_page_ranges(r"5,", 12), {4})
+        self.assertEqual(parse_page_ranges(r"6--,", 12), set())
+        self.assertEqual(parse_page_ranges(r"6--, --2, 6-4, --5,", 12), {3, 4, 5})
 
 
 if __name__ == "__main__":

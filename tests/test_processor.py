@@ -30,6 +30,7 @@ def test_stamping_process():
     data.margin_x = 50.0
     data.margin_y = 50.0
     data.threshold = 1
+    data.exclude = ""
     data.start_pos = 8
     data.search_dir = 4
 

@@ -6,6 +6,7 @@ This module provides validation and parsing utilities.
 import re
 
 RANGE_CHARS_RE = re.compile(r"^[0-9,\- ]*\Z")
+RANGE_FINAL_RE = re.compile(r"^(?:[0-9,\- ]*[0-9])?\Z")
 
 
 def validate_float(value: str) -> bool:
@@ -48,7 +49,7 @@ def validate_int(value: str) -> bool:
 
 def validate_ranges(value: str) -> bool:
     """
-    Checks if the user's input are valid ranges.
+    Checks if the user's input are valid ranges (multiple).
 
     Args:
       value (str): the user's input to check.
@@ -57,6 +58,19 @@ def validate_ranges(value: str) -> bool:
       bool: True if the value are valid ranges, False otherwise.
     """
     return bool(RANGE_CHARS_RE.match(value))
+
+
+def validate_range(value: str) -> bool:
+    """
+    Checks if the user's input is a valid range (single).
+
+    Args:
+      value (str): the user's input to check.
+
+    Returns:
+      bool: True if the value is a valid range, False otherwise.
+    """
+    return bool(RANGE_FINAL_RE.match(value))
 
 
 def parse_page_ranges(input_str: str, total_pages: int) -> set[int]:
@@ -76,17 +90,26 @@ def parse_page_ranges(input_str: str, total_pages: int) -> set[int]:
     if not input_str or not input_str.strip():
         return pages
 
-    # Split the string by commas.
-    parts = input_str.split(",")
+    # Remove all whitespaces and split the string by commas.
+    clean_str = re.sub(r"\s+", "", input_str)
+    parts = clean_str.split(",")
+
+    # For every section in the string.
     for part in parts:
-        # Strip whitespace.
-        part = part.strip()
         # Empty part.
         if not part:
+            continue
+        # Invalid part.
+        if not validate_ranges(part):
             continue
 
         # If the part contains a hyphen, it's a range and/or negative.
         if "-" in part:
+            # Does not conform to a valid range (i.e. "5-").
+            if not validate_range(part):
+                continue
+            
+            # Find separator hyphen's index (-1-5 = idx 2).
             sep_idx = -1
             if part.startswith("-"):
                 for idx in range(1, len(part)):
@@ -97,10 +120,11 @@ def parse_page_ranges(input_str: str, total_pages: int) -> set[int]:
                 sep_idx = part.find("-")
 
             if sep_idx != -1:
-                sub1 = part[:sep_idx].strip()
-                sub2 = part[sep_idx + 1:].strip()
+                sub1 = part[:sep_idx]
+                sub2 = part[sep_idx + 1:]
                 if not validate_int(sub1) or not validate_int(sub2):
                     continue
+
                 start = int(sub1)
                 end = int(sub2)
 
@@ -112,20 +136,13 @@ def parse_page_ranges(input_str: str, total_pages: int) -> set[int]:
                 step = 1 if start <= end else -1
                 pages.update(range(start - 1, end + step - 1, step))
             else:
-                if not validate_int(part):
-                    continue
-
-                val = int(part.strip())
+                val = int(part)
                 if val < 0:
                     val = total_pages + 1 + val
                 pages.add(val - 1)
         # Not a range, add the page number to the set.
         else:
-            # Is not a number.
-            if not validate_int(part):
-                continue
-
-            val = int(part.strip())
+            val = int(part)
             if val < 0:
                 val = total_pages + 1 + val
             pages.add(val - 1)
