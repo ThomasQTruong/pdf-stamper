@@ -38,6 +38,11 @@ class TestUtils(unittest.TestCase):
         self.assertEqual(parse_page_ranges(r"5,", 12), {4})
         self.assertEqual(parse_page_ranges(r"6--,", 12), set())
         self.assertEqual(parse_page_ranges(r"6--, --2, 6-4, --5,", 12), {3, 4, 5})
+        self.assertEqual(parse_page_ranges(r"1-3-5", 7), set())
+        self.assertEqual(parse_page_ranges(r"-1--3--5", 7), set())
+        self.assertEqual(parse_page_ranges(r"-1--3-5", 7), set())
+        self.assertEqual(parse_page_ranges(r"-1-3--5", 7), set())
+        self.assertEqual(parse_page_ranges(r"-1-3-5-", 7), set())
 
 
 if __name__ == "__main__":
