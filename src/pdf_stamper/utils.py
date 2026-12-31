@@ -80,10 +80,12 @@ def parse_page_ranges(input_str: str, total_pages: int | None = None) -> set[int
                 sep_idx = part.find("-")
 
             if sep_idx != -1:
-                sub1 = part[:sep_idx]
-                sub2 = part[sep_idx + 1:]
-                start = int(sub1.strip())
-                end = int(sub2.strip())
+                sub1 = part[:sep_idx].strip()
+                sub2 = part[sep_idx + 1:].strip()
+                if not validate_int(sub1) or not validate_int(sub2):
+                    continue
+                start = int(sub1)
+                end = int(sub2)
 
                 if total_pages is not None:
                     if start < 0:
@@ -94,12 +96,19 @@ def parse_page_ranges(input_str: str, total_pages: int | None = None) -> set[int
                 step = 1 if start <= end else -1
                 pages.update(range(start - 1, end + step - 1, step))
             else:
+                if not validate_int(part):
+                    continue
+
                 val = int(part.strip())
                 if total_pages is not None and val < 0:
                     val = total_pages + 1 + val
                 pages.add(val - 1)
         # Not a range, add the page number to the set.
         else:
+            # Is not a number.
+            if not validate_int(part):
+                continue
+
             val = int(part.strip())
             if total_pages is not None and val < 0:
                 val = total_pages + 1 + val

@@ -116,14 +116,21 @@ class PDFProcessor:
                 )
             return 1
 
-        for page_num in range(1, len(doc) + 1):
+        # Obtain the excluded pages list.
+        excluded_pages = parse_page_ranges(self.data.exclude, len(doc))
+
+        for page_num in range(0, len(doc)):
             # Update progress.
             self.current_progress += 1
             if self.progress_callback:
                 self.progress_callback(self.current_progress / progress_total)
 
+            # Skip if in exclusion set.
+            if page_num in excluded_pages:
+                continue
+            
             # PDF page indices start at 0.
-            page = doc[page_num - 1]
+            page = doc[page_num]
             page.remove_rotation()
 
             # Obtain page dimensions and top-left values.
