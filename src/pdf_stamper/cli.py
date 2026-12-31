@@ -42,7 +42,13 @@ def main():
     parser.add_argument(
         "--threshold",
         type=int,
-        help="Search threshold (1+ enables search, 0 disables) (default: 1)",
+        help="Search threshold (default: 1)",
+    )
+    parser.add_argument(
+        "--exclude",
+        type=int,
+        help="Page numbers/ranges to exclude from stamping separated by commas and"
+            + "accepts negatives (default: none)",
     )
     parser.add_argument(
         "--pos",
@@ -79,6 +85,8 @@ def main():
         data.margin_y = args.margin_y
     if args.threshold is not None:
         data.threshold = args.threshold
+    if args.exclude is not None:
+        data.exclude = args.exclude
     if args.pos is not None:
         data.start_pos = args.pos
     if args.dir is not None:
