@@ -173,7 +173,7 @@ class PDFProcessor:
 
             rect = pymupdf.Rect(x0, y0, x1, y1)
             # Search is enabled.
-            if self.data.threshold > 0:
+            if self.data.threshold > 0 and self.data.search_dir != -1:
                 if self.data.search_dir == 4:
                     # Search all of the directions.
                     rect = self.search_all(page, rect, br, [stamp.width, stamp.height])

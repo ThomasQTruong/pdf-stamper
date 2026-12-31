@@ -34,10 +34,8 @@ Mass stamps files in a specified folder with a specified stamp img.
    - `MarginY`: The y-axis spacing of the stamp away from the page top/bottom edges (default: `20`).
    - `Threshold`: The search threshold for finding an empty space to stamp (default: `1`).
      - Only stamps on the right side, starts from bottom then searches upward for space.
-     - Set to `0` to disable searching.
    - `Stamp Position`: The position on a 3x3 grid of where to stamp (default: bottom-right).
    - `Search Direction`: The direction to search for an empty spot to stamp (default: up).
-     - Set to `Threshold` to `0` to disable.
 6. Click start and the files should be stamped!
    - <img src=".assets/docs/stamper-output.png" width="300" title="PDF Stamper Output">
    - <img src=".assets/docs/stamped-example.png" width="300" title="PDF Stamped">

@@ -298,8 +298,7 @@ class StamperApp(ctk.CTk):
         )
         CTkToolTip(
             self.threshold_entry,
-            "The search threshold for finding an "
-            + "empty space to stamp.\n0 = disable",
+            "The search threshold for finding an empty space to stamp.",
         )
         CTkToolTip(
             self.exclude_entry,
@@ -433,13 +432,13 @@ class StamperApp(ctk.CTk):
                 dir_button.grid(row=i, column=j, sticky="nesw", padx=1, pady=1)
                 CTkToolTip(
                     dir_button,
-                    "The direction to search for an empty spot "
-                    + "to stamp.\nthreshold = 0 to turn off search",
+                    "The direction to search for an empty spot to stamp.",
                 )
         # Default search: upwards.
-        self.dir_buttons[self.data.search_dir].configure(
-            fg_color=ctk.ThemeManager.theme["CTkButton"]["fg_color"]
-        )
+        if self.data.search_dir != -1:
+            self.dir_buttons[self.data.search_dir].configure(
+                fg_color=ctk.ThemeManager.theme["CTkButton"]["fg_color"]
+            )
         # Center button text.
         self.dir_buttons[1].configure(text="Up", font=self.BUTTON2_FONT)
         self.dir_buttons[3].configure(text="Left", font=self.BUTTON2_FONT)
@@ -683,6 +682,12 @@ class StamperApp(ctk.CTk):
         """
         # Adjust color accordingly.
         default_blue = ctk.ThemeManager.theme["CTkButton"]["fg_color"]
+
+        # Deselected a search direction.
+        if clicked_button.index == self.data.search_dir:
+            clicked_button.configure(fg_color="gray")
+            self.data.search_dir = -1
+            return
 
         for button in self.dir_buttons:
             button.configure(fg_color="gray")
